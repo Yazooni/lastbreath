@@ -508,7 +508,7 @@ const SND=(()=>{let ac=null,muted=false,master=null,rev=null,dry=null,ambG=null,
     t+=3*beat;bar=(bar+1)%16;if(!bar)loop++}
    ambTimers.push(setTimeout(tick,500))};tick();ambTimers.push({kill:()=>{dead=true}})}
  function ambStop(){ambTimers.forEach(x=>x&&x.kill?x.kill():clearTimeout(x));ambTimers=[];const old=ambNodes;ambNodes=[];if(ambG&&ac){const g=ambG;g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>{old.forEach(n=>{try{n.stop()}catch(e){}});try{g.disconnect()}catch(e){}},1800);ambG=ac.createGain();ambG.gain.value=0;ambG.connect(master)}ambCur=null;musicOn=false}
- function ambStart(){if(!ac||muted||!ambWant)return;MO=CFG[ambWant]||CFG.map;ambCur=ambWant;if(musicOn)return;musicOn=true;music();ambG.gain.setTargetAtTime(.8,ac.currentTime,1.2)}
+ function ambStart(){return;if(!ac||muted||!ambWant)return;MO=CFG[ambWant]||CFG.map;ambCur=ambWant;if(musicOn)return;musicOn=true;music();ambG.gain.setTargetAtTime(.8,ac.currentTime,1.2)}
  function amb(k){ambWant=k;if(ac)ambStart()}
  addEventListener('pointerdown',()=>{A()},{capture:true,passive:true});addEventListener('keydown',()=>{A()},{capture:true});
  // gentle default click for anything that is a button
