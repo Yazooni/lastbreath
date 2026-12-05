@@ -369,6 +369,8 @@ table{border-collapse:collapse;margin:8px 0;font-size:.93em;max-width:100%}td,th
 #shopInner{display:flex;flex-direction:column;gap:10px;align-items:stretch}#shopInner>div:last-child,#keeper>.card{min-width:0;width:100%;max-width:100%;box-sizing:border-box}#keeper{display:contents}#keeperArt,#keeperSay{display:none}#keeper>.card{margin-top:0!important}#keeper>.card:not(.relbox){order:1}#shopInner>div:last-child{order:2}#keeper>.relbox{order:3}
 .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{padding:10px 7px}
 }
+@media(max-width:700px){#dunHud{gap:6px;left:6px;right:6px}#dunHud .card{padding:5px 9px;max-width:none;font-size:13px;background:#120f15b8}#dunHud .card>.muted{display:none}#dunHud .card .bar{margin:3px 0 0!important}
+#dunHud .row{flex-wrap:nowrap;gap:5px}#dunHud .row .btn{padding:0 9px;height:34px;font-size:11.5px;letter-spacing:.02em;flex:1 1 auto;white-space:nowrap}#mini{width:84px;height:62px;opacity:.9}#dunMsg{bottom:84px;font-size:15px}}
 </style></head>
 <body>
 <div id="top"><button id="btnMenu" title="Back to the main menu (Esc)"><span class="ar">◀</span><span class="tx">Back to Menu</span></button><button class="sndT" title="Turn sound on or off"></button><div class="ttl" id="topTtl"></div>
@@ -893,7 +895,10 @@ const DUN=(()=>{
   if(T){const cw=T.width/4,ch=T.height/4,lit=(hex,k)=>{const n=parseInt(hex.slice(1),16);return`rgb(${Math.min(255,(n>>16)*k)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k)|0})`};
    const cut=(i,col,dark)=>mk(c=>{const cx=i%4,cy=(i/4)|0;c.drawImage(T,cx*cw+cw*.035,cy*ch+ch*.035,cw*.93,ch*.93,0,0,ts,ts);c.globalCompositeOperation='multiply';c.fillStyle=col;c.fillRect(0,0,ts,ts);c.globalCompositeOperation='source-over';if(dark){const g=c.createLinearGradient(0,0,0,ts);g.addColorStop(.55,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=g;c.fillRect(0,0,ts,ts)}c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.strokeRect(.5,.5,ts-1,ts-1)});
    tiles={f:[0,1,2,3,4,5,6,7].map(i=>cut(i,lit(p.f,2.5))),face:[8,9,10,11].map(i=>cut(i,lit(p.w,2),1)),top:[12,13,14,15].map(i=>cut(i,lit(p.w2,3.2)))}}}
- function resize(){const dpr=1;cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;lt.width=cv.width;lt.height=cv.height;const n=clamp(Math.floor(Math.min(cv.width/21,cv.height/12.5)),30,66);if(n!==ts||!tiles){ts=n;if(D)mkTiles()}}
+ let DPR=1,TALL=false;
+ function resize(){TALL=innerWidth<700&&innerHeight>innerWidth;const dpr=DPR=innerWidth<900?Math.min(window.devicePixelRatio||1,2):1;cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);lt.width=cv.width;lt.height=cv.height;
+  // phones held upright: zoom in so about 7 tiles fit across (the old rule gave tiny 30px tiles); otherwise the wide-screen rule
+  const n=TALL?clamp(Math.floor(cv.width/6.8),44*dpr,110*dpr):clamp(Math.floor(Math.min(cv.width/21,cv.height/12.5)),30*dpr,66*dpr);if(n!==ts||!tiles){ts=n;if(D)mkTiles()}}
  addEventListener('resize',()=>{if(D)resize()});
  // ---------- enter / leave ----------
  function enter(m){const L=LMAP[m];if(!L||!L.core.length){toast('That chamber is empty.');return}D=gen(m);healFull();resize();mkTiles();reveal();UI.show('dun');UI.top(`${L.id} · ${L.t}`,L.who);hudDraw();SND.door();say(`<b>${esc(L.t)}</b><br><span class="muted">Walk with WASD or arrows, or click. Walk into things to use them.</span>`,3600);if(!raf)loop(performance.now())}
@@ -942,7 +947,7 @@ const DUN=(()=>{
  function respawn(){D.E.forEach(e=>{if(e.t==='mob'||e.t==='elite'||e.t==='chest'){e.dead=0;e.fade=0;e.x=e.hx;e.y=e.hy;e.px=e.x;e.py=e.y;e.mt=1}});D.asked.clear()}
  function quick(m,done){const L=LMAP[m];const asked=new Set();BATTLE.start({kind:'quick',name:'Quick delve',sub:esc(L.id+' · '+L.t),art:'m_'+DMAP[L.s].mobs[0],gl:'⚔️',col:(PAL[L.s]||PAL[1]).tint,bg:'bg_d'+L.s,hp:Math.min(10,L.core.length),noHearts:true,fleeLabel:'Stop',next:a=>pickQ(L.core,a),onEnd:()=>{save();if(done)done()}})}
  // ---------- drawing ----------
- function cam(){const h=D.hero;let ox=h.px*ts+ts/2-cv.width/2,oy=h.py*ts+ts/2-cv.height/2;const mw=D.W*ts,mh=D.H*ts;ox=mw<cv.width?(mw-cv.width)/2:clamp(ox,0,mw-cv.width);oy=mh<cv.height?(mh-cv.height)/2:clamp(oy,0,mh-cv.height);return[Math.round(ox),Math.round(oy)]}
+ function cam(){const h=D.hero;let ox=h.px*ts+ts/2-cv.width/2,oy=h.py*ts+ts/2-cv.height*(TALL?.57:.5);const mw=D.W*ts,mh=D.H*ts;ox=mw<cv.width?(mw-cv.width)/2:clamp(ox,0,mw-cv.width);oy=mh<cv.height?(mh-cv.height)/2:clamp(oy,0,mh-cv.height);return[Math.round(ox),Math.round(oy)]}
  function draw(t){const[ox,oy]=cam(),h=D.hero,W=D.W;x.fillStyle='#000';x.fillRect(0,0,cv.width,cv.height);
   const x0=Math.max(0,Math.floor(ox/ts)),y0=Math.max(0,Math.floor(oy/ts)),x1=Math.min(D.W-1,Math.ceil((ox+cv.width)/ts)),y1=Math.min(D.H-1,Math.ceil((oy+cv.height)/ts));
   for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++){const i=yy*W+xx;if(!D.seen[i])continue;const sx=xx*ts-ox,sy=yy*ts-oy;if(D.g[i])x.drawImage(tiles.f[(D.var[i]+xx*3+yy*5)%tiles.f.length],sx,sy);else if(floorAt(xx,yy+1))x.drawImage(tiles.face[xx%tiles.face.length],sx,sy);else{let near=false;for(let dy=-1;dy<=1&&!near;dy++)for(let dx=-1;dx<=1;dx++)if(floorAt(xx+dx,yy+dy)){near=true;break}if(near)x.drawImage(tiles.top[(xx+yy*3)%tiles.top.length],sx,sy)}}
@@ -970,9 +975,9 @@ const DUN=(()=>{
    x.globalAlpha=1;if(!e.dead&&Math.abs(e.x-h.x)+Math.abs(e.y-h.y)===1&&!near)near=e}
   // light
   const fl=item('flame',S.eq.flame)||item('flame','ember'),flick=1+Math.sin(t/90)*.015+Math.sin(t/37)*.01;
-  lx.globalCompositeOperation='source-over';lx.fillStyle='rgba(3,2,5,.94)';lx.fillRect(0,0,lt.width,lt.height);lx.globalCompositeOperation='destination-out';
+  lx.globalCompositeOperation='source-over';lx.fillStyle=TALL?'rgba(3,2,5,.86)':'rgba(3,2,5,.94)';lx.fillRect(0,0,lt.width,lt.height);lx.globalCompositeOperation='destination-out';
   const hole=(sx,sy,r,a)=>{const g=lx.createRadialGradient(sx,sy,r*.12,sx,sy,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.55,`rgba(0,0,0,${a*.72})`);g.addColorStop(1,'rgba(0,0,0,0)');lx.fillStyle=g;lx.beginPath();lx.arc(sx,sy,r,0,6.3);lx.fill()};
-  const hx=h.px*ts-ox+ts/2,hy=h.py*ts-oy+ts/2;hole(hx,hy,ts*5.4*(fl.rad||1)*flick,1);
+  const hx=h.px*ts-ox+ts/2,hy=h.py*ts-oy+ts/2;hole(hx,hy,ts*(TALL?6.2:5.4)*(fl.rad||1)*flick,1);
   for(const tc of D.torches)if(D.seen[tc.y*W+tc.x])hole(tc.x*ts-ox+ts/2,tc.y*ts-oy+ts,ts*3.1*(1+Math.sin(t/110+tc.ph)*.03),.85);
   for(const e of D.E){if(e.dead||!D.seen[e.y*W+e.x])continue;const sx=e.x*ts-ox+ts/2,sy=e.y*ts-oy+ts/2;if(e.t==='camp')hole(sx,sy,ts*4.4*flick,1);else if(e.t==='elite'||e.t==='boss'||e.t==='vault'||e.t==='tome'||e.t==='chest')hole(sx,sy,ts*1.7,.6)}
   x.drawImage(lt,0,0);
@@ -991,8 +996,8 @@ const DUN=(()=>{
  // ---------- input ----------
  addEventListener('keydown',e=>{if(!D||BATTLE.on)return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys[k]=1;e.preventDefault()}else if(k==='e'||k===' '||k==='enter'){if(!$('#tome').classList.contains('on')&&!$('#modal').classList.contains('on')){useNear();e.preventDefault()}}});
  addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});addEventListener('blur',()=>{keys={}});
- cv.addEventListener('mousemove',e=>{mouse=[e.clientX,e.clientY]});cv.addEventListener('mouseleave',()=>{mouse=null});
- cv.addEventListener('click',e=>clickAt(e.clientX,e.clientY));
+ cv.addEventListener('mousemove',e=>{mouse=[e.clientX*DPR,e.clientY*DPR]});cv.addEventListener('mouseleave',()=>{mouse=null});
+ cv.addEventListener('click',e=>clickAt(e.clientX*DPR,e.clientY*DPR));
  $$('#dpad button').forEach(b=>{const d=b.dataset.d;if(d==='use'){b.onclick=useNear;return}const[dx,dy]=d.split(',').map(Number);const k=dx<0?'a':dx>0?'d':dy<0?'w':'s';b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1});for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>{keys[k]=0})});
  return{enter,leave,quick,get on(){return!!D},get D(){return D},
   // test hooks: step frames without requestAnimationFrame
