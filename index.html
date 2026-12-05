@@ -329,6 +329,11 @@ table{border-collapse:collapse;margin:8px 0;font-size:.93em;max-width:100%}td,th
 @media(max-width:700px){#top .sndT .t{display:none}#top .sndT{padding:0 10px}}
 #bSide .sndT{position:absolute;right:112px;top:8px;z-index:5;height:34px;font-size:12px;padding:0 11px}
 @media(max-width:700px){#bSide .sndT .t{display:none}#bSide .sndT{right:104px}}
+#radio{position:fixed;left:10px;bottom:10px;z-index:65;width:176px;border-radius:10px;overflow:hidden;border:1px solid #6a4a22;background:#120d09;box-shadow:0 8px 22px #000c}
+#radio.big{width:320px}#radioBar{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;font-family:var(--head);font-size:11.5px;letter-spacing:.06em;color:#f0d9a0;background:linear-gradient(#3a2614,#22160b);touch-action:none;user-select:none}
+#radioBar button{background:none;border:0;color:#f0d9a0;font-size:15px;padding:0 4px}#radioBox{aspect-ratio:16/9;background:#000}#radioBox iframe{width:100%;height:100%;display:block;border:0}
+@media(pointer:fine){#radioBar,#radioBar *{cursor:grab!important}#radioSz{cursor:url(art/cur_hand.png) 6 2,pointer!important}}
+@media(max-width:700px){#radio{width:132px}#radio.big{width:240px}}
 </style></head>
 <body>
 <div id="top"><button id="btnMenu" title="Back to the main menu (Esc)"><span class="ar">◀</span><span class="tx">Back to Menu</span></button><button class="sndT" title="Turn sound on or off"></button><div class="ttl" id="topTtl"></div>
@@ -489,26 +494,18 @@ const SND=(()=>{let ac=null,muted=false,master=null,rev=null,dry=null,ambG=null,
   const g=a.createGain();g.gain.value=o.vol==null?.5:o.vol;let n=s;if(o.lp){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;s.connect(f);n=f}n.connect(g);g.connect(o.to||dry);if(o.wet!==0){const sd=a.createGain();sd.gain.value=o.wet==null?.35:o.wet;g.connect(sd);sd.connect(rev)}s.start(t);return true}
  // ---------- ambience: tavern hearth, archive, dungeon ----------
  function every(lo,hi,fn){let dead=false;const go=()=>{if(dead)return;const id=setTimeout(()=>{if(dead)return;if(!muted&&!document.hidden)fn();go()},(lo+Math.random()*(hi-lo))*1000);ambTimers.push(id)};go();ambTimers.push({kill:()=>{dead=true}})}
- // ---- lute: plucked-string notes (Karplus-Strong), cached per pitch ----
- const LUTE={};
- function lute(f,when,vol){const a=ac;if(!a||muted)return;const key=Math.round(f*10);let b=LUTE[key];if(!b){const sr=a.sampleRate,N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*2.6);b=a.createBuffer(1,len,sr);const d=b.getChannelData(0);let p=0;for(let i=0;i<N;i++){const w=Math.random()*2-1;p=p*.35+w*.65;d[i]=p}   // soft (low-passed) pluck
-   const damp=f>300?.4985:.4993;for(let i=N;i<len;i++)d[i]=damp*(d[i-N]+d[i-N+1]);{const F=Math.floor(sr*.9);for(let i=0;i<F;i++)d[len-1-i]*=i/F}LUTE[key]=b}
-  const src=a.createBufferSource();src.buffer=b;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3600;lp.Q.value=.3;const g=a.createGain();g.gain.value=vol;src.connect(lp);lp.connect(g);g.connect(ambG);const sd=a.createGain();sd.gain.value=.55;g.connect(sd);sd.connect(rev);src.start(when);ambNodes.push(src);if(ambNodes.length>90)ambNodes.splice(0,ambNodes.length-90)}
- // A gentle tavern waltz in G major, looping without gaps. Notes are semitones above G3; each bar = 3 beats.
- const TUNE={ch:[[0,4,7],[0,4,7],[5,9,12],[0,4,7],[4,7,11],[5,9,12],[2,6,9],[2,6,9],[0,4,7],[0,4,7],[5,9,12],[0,4,7],[4,7,11],[2,6,9],[0,4,7],[0,4,7]],
-  mel:[[[16,2],[19,1]],[[16,2],[12,1]],[[17,2],[21,1]],[[19,3]],[[21,2],[19,1]],[[17,2],[16,1]],[[14,2],[16,1]],[[14,3]],[[16,2],[19,1]],[[24,2],[19,1]],[[21,2],[17,1]],[[19,2],[16,1]],[[12,1],[16,1],[21,1]],[[19,2],[14,1]],[[12,3]],[[null,2],[7,1]]]};
- const CFG={tavern:{vol:.13,full:1},archive:{vol:.085,full:0},map:{vol:.1,full:1},dungeon:{vol:.07,full:0}};let MO=CFG.tavern,musicOn=false;
- function music(){const f=st=>196*Math.pow(2,st/12),beat=60/100;let dead=false,t=ac.currentTime+.6,bar=0,loop=0;
-  const tick=()=>{if(dead)return;if(muted){t=ac.currentTime+.6;ambTimers.push(setTimeout(tick,800));return}if(t<ac.currentTime)t=ac.currentTime+.3;
-   while(t<ac.currentTime+2.2){const o=MO,c=TUNE.ch[bar],m=TUNE.mel[bar];
-    lute(f(c[0]-12),t,o.vol*.95);                                                    // bass on beat 1
-    if(o.full){[1,2].forEach(b=>{lute(f(c[1]),t+b*beat,o.vol*.42);lute(f(c[2]),t+b*beat+.025,o.vol*.42)})}   // soft strum on 2 and 3
-    else lute(f(c[2]),t+beat*2,o.vol*.4);
-    let u=t;for(const[st,b]of m){if(st!=null)lute(f(st+(loop%2&&o.full?0:0)),u,o.vol*(1+(u===t?.12:0)));u+=b*beat}
-    t+=3*beat;bar=(bar+1)%16;if(!bar)loop++}
-   ambTimers.push(setTimeout(tick,500))};tick();ambTimers.push({kill:()=>{dead=true}})}
- function ambStop(){ambTimers.forEach(x=>x&&x.kill?x.kill():clearTimeout(x));ambTimers=[];const old=ambNodes;ambNodes=[];if(ambG&&ac){const g=ambG;g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>{old.forEach(n=>{try{n.stop()}catch(e){}});try{g.disconnect()}catch(e){}},1800);ambG=ac.createGain();ambG.gain.value=0;ambG.connect(master)}ambCur=null;musicOn=false}
- function ambStart(){return;if(!ac||muted||!ambWant)return;MO=CFG[ambWant]||CFG.map;ambCur=ambWant;if(musicOn)return;musicOn=true;music();ambG.gain.setTargetAtTime(.8,ac.currentTime,1.2)}
+ // ---- Tavern radio: the YouTube video the user picked, played by YouTube's own embedded player (visible, draggable) ----
+ const RADIO={id:'gKf0bEoW97U',p:null,on:0};
+ function radioStart(){let asked=1;try{asked=localStorage.getItem('emb-snd-asked')}catch(e){}if(muted||!asked||window.TEST_NO_RADIO)return;if(RADIO.p){try{RADIO.p.playVideo()}catch(e){}const d=document.getElementById('radio');if(d)d.style.display='';return}if(RADIO.on)return;RADIO.on=1;
+  const d=document.createElement('div');d.id='radio';d.innerHTML='<div id="radioBar"><span>♪ Tavern radio</span><button id="radioSz" title="Bigger or smaller">⤢</button></div><div id="radioBox"><div id="ytp"></div></div>';document.body.appendChild(d);
+  try{const q=JSON.parse(localStorage.getItem('emb-radio')||'null');if(q){d.style.left=Math.max(0,Math.min(innerWidth-120,q.x))+'px';d.style.top=Math.max(0,Math.min(innerHeight-60,q.y))+'px';d.style.bottom='auto';if(q.big)d.classList.add('big')}}catch(e){}
+  const keep=()=>{try{const r=d.getBoundingClientRect();localStorage.setItem('emb-radio',JSON.stringify({x:r.left,y:r.top,big:d.classList.contains('big')}))}catch(e){}};
+  d.querySelector('#radioSz').onclick=e=>{e.stopPropagation();d.classList.toggle('big');keep()};
+  const bar=d.querySelector('#radioBar');bar.addEventListener('pointerdown',e=>{if(e.target.id==='radioSz')return;const r=d.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;bar.setPointerCapture(e.pointerId);const mv=ev=>{d.style.left=Math.max(0,Math.min(innerWidth-r.width,ev.clientX-ox))+'px';d.style.top=Math.max(0,Math.min(innerHeight-r.height,ev.clientY-oy))+'px';d.style.bottom='auto'};const up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);keep()};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up)});
+  const mk=()=>{RADIO.p=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:RADIO.id,width:'100%',height:'100%',playerVars:{autoplay:1,controls:1,rel:0,playsinline:1},events:{onReady:e=>{e.target.setVolume(30);if(muted)e.target.pauseVideo();else e.target.playVideo()},onStateChange:e=>{if(e.data===0)e.target.playVideo()}}})};
+  if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}}
+ function ambStop(){ambTimers.forEach(x=>x&&x.kill?x.kill():clearTimeout(x));ambTimers=[];if(RADIO.p){try{RADIO.p.pauseVideo()}catch(e){}}ambCur=null}
+ function ambStart(){if(!ac||muted||!ambWant)return;ambCur=ambWant;radioStart()}
  function amb(k){ambWant=k;if(ac)ambStart()}
  addEventListener('pointerdown',()=>{A()},{capture:true,passive:true});addEventListener('keydown',()=>{A()},{capture:true});
  // gentle default click for anything that is a button
@@ -546,7 +543,7 @@ const SND=(()=>{let ac=null,muted=false,master=null,rev=null,dry=null,ambG=null,
   milestone(n){[0,4,7,12].forEach((st,i)=>I.bell(hz(523,st),i*.07,.1));I.glass(hz(523,24),.32,.06)},
   hoot(){mark();[0,.34].forEach((w,i)=>voice(i?330:370,{when:w,dur:i?.55:.26,vol:.16,att:.04,vib:6,bend:.93,lp:900,wet:.8,parts:[[1,1,1],[2,.12,.5]]}))},flap(){smp('cloth',{vol:.6,rate:1.2});smp('cloth',{vol:.5,rate:1.4,when:.09});smp('leather',{vol:.3,when:.05});noise(.25,.05,500,1800)},
   preview(){ok(1)},
-  get loaded(){return Object.values(BUF).reduce((n,l)=>n+l.length,0)},get ambOn(){return ambCur+':'+ambNodes.length+':'+Object.keys(LUTE).length},get muted(){return muted},set muted(v){muted=v;try{localStorage.setItem('emb-mute',v?'1':'0')}catch(e){}if(v)ambStop();else ambStart()}};
+  get loaded(){return Object.values(BUF).reduce((n,l)=>n+l.length,0)},get ambOn(){return ambCur+':'+(RADIO.p?'player':RADIO.on?'loading':'off')},get radio(){return RADIO.p},get muted(){return muted},set muted(v){muted=v;try{localStorage.setItem('emb-mute',v?'1':'0')}catch(e){}if(v)ambStop();else ambStart()}};
 })();
 
 // ===== ITEMS: creatures, cosmetics, tokens =====
