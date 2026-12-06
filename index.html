@@ -1312,13 +1312,28 @@ const CLOUD=(()=>{
  function init(){
   try{C.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'emberdeep-auth'}})}catch(e){pill('bad','Offline');return}
   C.sb.auth.getSession().then(async({data})=>{if(data&&data.session){await onIn(data.session.user)}else{pill('warn','Browser save');setTimeout(()=>{if(!C.uid&&!sessionStorage.getItem('emb-skip'))acct(true)},900)}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('focus',sync);
   addEventListener('beforeunload',e=>{if(!C.uid&&S.st.ans>0){e.preventDefault();e.returnValue=''}})}
  async function onIn(user){C.uid=user.id;C.name=(user.user_metadata&&user.user_metadata.username)||user.email.split('@')[0];pill('warn','Loading…');
-  let cloud=null;try{const{data,error}=await C.sb.from('emb_saves').select('state').eq('user_id',C.uid).maybeSingle();if(error)throw error;if(data)cloud=data.state}catch(e){pill('bad','Load failed');toast('Could not load your cloud save: '+esc(e.message||e),4000)}
-  if(cloud){const local=S;const useCloud=!local.st.ans||(cloud.st&&cloud.st.ans>=local.st.ans)||(cloud.ts||0)>(local.ts||0);if(useCloud)adopt(cloud)}
+  let cloud=null;try{const{data,error}=await C.sb.from('emb_saves').select('state,updated_at').eq('user_id',C.uid).maybeSingle();if(error)throw error;if(data){cloud=data.state;C.rev=Date.parse(data.updated_at)}}catch(e){pill('bad','Load failed');toast('Could not load your cloud save: '+esc(e.message||e),4000)}
+  if(cloud){if(!S.st.ans)adopt(cloud);else adopt(merge(S,cloud))}
   localWrite();hud();$('#btnAcct').innerHTML=ico('i_hood','')+' '+esc(C.name);if(!DUN.on&&!BATTLE.on)UI.refresh();await flush()}
+ // Two devices on one account: each used to overwrite the other's whole save (last write wins), so answers made on a phone vanished when an already-open desktop tab saved.
+ // Now a save is never overwritten blind: before writing, and whenever the tab comes back into view, the cloud copy is read and MERGED if another device has written since.
+ function merge(a,b){if(!b||!b.st)return a;if(!a||!a.st)return b;const nw=(b.ts||0)>(a.ts||0)?b:a,od=nw===a?b:a,o=JSON.parse(JSON.stringify(nw)),mx=(x,y)=>Math.max(+x||0,+y||0);
+  o.qs=o.qs||{};for(const id in (od.qs||{})){const x=od.qs[id],y=o.qs[id];if(!y||(x.t||0)>(y.t||0)||((x.t||0)===(y.t||0)&&(x.n||0)>(y.n||0)))o.qs[id]=x}
+  for(const k of['boss','guard','medals','seen'])o[k]=Object.assign({},od[k]||{},o[k]||{});
+  o.own=o.own||{};for(const c in (od.own||{}))o.own[c]=Object.assign({},od.own[c]||{},o.own[c]||{});
+  o.relA=o.relA||{m:0,g:{},d:0};const ra=od.relA||{};o.relA.g=Object.assign({},ra.g||{},o.relA.g||{});o.relA.m=mx(o.relA.m,ra.m);o.relA.d=mx(o.relA.d,ra.d);
+  o.sp=o.sp||{st:{},ms:{}};const sp=od.sp||{};o.sp.st=Object.assign({},sp.st||{},o.sp.st||{});o.sp.ms=Object.assign({},sp.ms||{},o.sp.ms||{});
+  o.gold=(+o.gold||0)+Math.max(0,(+od.earned||0)-(+o.earned||0));/* gold the other device earned that this one never saw */o.earned=mx(o.earned,od.earned);o.xp=mx(o.xp,od.xp);o.st=o.st||{};for(const k of['ans','cor','best','kills','chests'])o.st[k]=mx(o.st[k],(od.st||{})[k]);
+  o.dragon=o.dragon||{};const dg=od.dragon||{};o.dragon.best=mx(o.dragon.best,dg.best);o.dragon.runs=mx(o.dragon.runs,dg.runs);if(dg.slain)o.dragon.slain=dg.slain;
+  if(od.streak&&(!o.streak||String(od.streak.last||'')>String(o.streak.last||'')))o.streak=od.streak;return o}
+ async function pull(){const{data,error}=await C.sb.from('emb_saves').select('updated_at').eq('user_id',C.uid).maybeSingle();if(error)throw error;if(!data||Date.parse(data.updated_at)===C.rev)return false;
+  const r=await C.sb.from('emb_saves').select('state,updated_at').eq('user_id',C.uid).maybeSingle();if(r.error)throw r.error;if(!r.data||!r.data.state)return false;const hearts=S.hearts;adopt(merge(S,r.data.state));S.hearts=hearts;C.rev=Date.parse(r.data.updated_at);localWrite();return true}
+ async function sync(){if(!C.uid||!C.sb||C.busy)return;let got=false;C.busy=true;try{got=await pull()}catch(e){}finally{C.busy=false}if(got){hud();if(!DUN.on&&!BATTLE.on)UI.refresh();toast('Progress from your other device was added in.',3200);flush()}}
  async function flush(){if(!C.uid||!C.sb)return;if(C.busy){setTimeout(flush,800);return}C.busy=true;pill('warn','Saving…');
-  try{const{error}=await C.sb.from('emb_saves').upsert({user_id:C.uid,state:S,updated_at:new Date().toISOString()});if(error)throw error;C.retry=0;pill('ok','Cloud saved');postBoard()}
+  try{let got=false;try{got=await pull()}catch(e){}if(got){hud();if(!DUN.on&&!BATTLE.on)UI.refresh()}const now=new Date();const{error}=await C.sb.from('emb_saves').upsert({user_id:C.uid,state:S,updated_at:now.toISOString()});if(error)throw error;C.rev=now.getTime();C.retry=0;pill('ok','Cloud saved');postBoard()}
   catch(e){C.retry++;pill('bad','Save failed, retrying');setTimeout(flush,Math.min(30000,2000*C.retry))}finally{C.busy=false}}
  async function postBoard(){if(!C.uid)return;try{await C.sb.from('emb_board').upsert({user_id:C.uid,name:C.name.slice(0,24),earned:S.earned,lv:level(),mastered:mastered(),ans:S.st.ans,bosses:Object.keys(S.boss).length,eq:{cls:S.eq.cls,flame:S.eq.flame,pet:S.eq.pet,aura:S.eq.aura},updated_at:new Date().toISOString()})}catch(e){}}
  async function fetchBoard(){try{const{data,error}=await C.sb.from('emb_board').select('*').order('earned',{ascending:false}).limit(200);if(error)throw error;C.board=data||[]}catch(e){C.board=null}if(UI.cur==='board')drawBoard()}
@@ -1336,7 +1351,7 @@ const CLOUD=(()=>{
     $('#aGo').disabled=true;const email=u+DOM;try{let r;if(mode==='new'){r=await C.sb.auth.signUp({email,password:p,options:{data:{username:u}}});if(r.error&&/registered|exists/i.test(r.error.message))throw new Error('That username is taken. Pick another, or choose "I have an account".');if(r.error)throw r.error;if(!r.data.session)throw new Error('Account created, but the server wants email confirmation. Tell the game owner.')}
      else{r=await C.sb.auth.signInWithPassword({email,password:p});if(r.error)throw new Error(/invalid/i.test(r.error.message)?'Wrong username or password.':r.error.message)}
      closeModal();toast('Signed in as '+esc(u));await onIn(r.data.user)}catch(e){err(e.message||String(e));$('#aGo').disabled=false}}};draw()}
- return{init,flush,renderBoard,acct,get uid(){return C.uid},get name(){return C.name}};
+ return{init,flush,renderBoard,acct,merge,get uid(){return C.uid},get name(){return C.name}};
 })();
 window.CLOUD=CLOUD;
 
