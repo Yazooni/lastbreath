@@ -1,0 +1,474 @@
+{
+ "season": "Class of 2029",
+ "game": "The Last Breath",
+ "course": "OST 535 Respiratory, comprehensive final 2026-12-09",
+ "captured_at": "2026-12-09",
+ "source": "Supabase emb_board, full table, ordered by earned desc",
+ "count": 29,
+ "rows": [
+  {
+   "user_id": "22df2c70-179d-44f7-bc33-88d9c1265807",
+   "name": "mommymaso",
+   "earned": 98544,
+   "lv": 37,
+   "mastered": 79,
+   "ans": 2257,
+   "bosses": 80,
+   "eq": {
+    "cls": "paladin",
+    "pet": "dragonling",
+    "aura": "dragon",
+    "flame": "dragon"
+   },
+   "updated_at": "2026-12-08T23:37:08.883+00:00"
+  },
+  {
+   "user_id": "7cb8b28f-5755-418a-bf28-4a4a0e266520",
+   "name": "yazooni",
+   "earned": 61005,
+   "lv": 32,
+   "mastered": 59,
+   "ans": 1912,
+   "bosses": 59,
+   "eq": {
+    "cls": "dragonknight",
+    "pet": "mimic",
+    "aura": "dragon",
+    "flame": "dragon"
+   },
+   "updated_at": "2026-12-09T20:25:34.642+00:00"
+  },
+  {
+   "user_id": "bb2ea900-1dd4-4bb2-a797-ee8693a10142",
+   "name": "megana",
+   "earned": 15605,
+   "lv": 21,
+   "mastered": 26,
+   "ans": 611,
+   "bosses": 26,
+   "eq": {
+    "cls": "cleric",
+    "pet": "owl",
+    "aura": "embers",
+    "flame": "dragon"
+   },
+   "updated_at": "2026-12-09T12:26:31.621+00:00"
+  },
+  {
+   "user_id": "c360b4cc-b489-478c-a36a-349bad3f58a4",
+   "name": "jen",
+   "earned": 9059,
+   "lv": 17,
+   "mastered": 14,
+   "ans": 391,
+   "bosses": 14,
+   "eq": {
+    "cls": "knight",
+    "pet": "none",
+    "aura": "none",
+    "flame": "void"
+   },
+   "updated_at": "2026-12-09T03:29:03.334+00:00"
+  },
+  {
+   "user_id": "93b86616-d5e7-400d-810f-2bd14be3b4ee",
+   "name": "gracev",
+   "earned": 8812,
+   "lv": 17,
+   "mastered": 11,
+   "ans": 348,
+   "bosses": 13,
+   "eq": {
+    "cls": "rogue",
+    "pet": "raven",
+    "aura": "leaves",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T04:06:56.747+00:00"
+  },
+  {
+   "user_id": "8e7973f0-d82c-45a3-b672-dcc62dd3bcae",
+   "name": "jennycheeser",
+   "earned": 7526,
+   "lv": 16,
+   "mastered": 0,
+   "ans": 526,
+   "bosses": 0,
+   "eq": {
+    "cls": "druid",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T13:53:45.664+00:00"
+  },
+  {
+   "user_id": "a461acd5-e12e-4d5d-8639-7d87e8cc5010",
+   "name": "lilililililililil",
+   "earned": 6046,
+   "lv": 14,
+   "mastered": 9,
+   "ans": 223,
+   "bosses": 9,
+   "eq": {
+    "cls": "torch",
+    "pet": "owl",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T11:39:47.584+00:00"
+  },
+  {
+   "user_id": "9290c51c-dd0b-4684-bcce-8554e54da809",
+   "name": "ldyflthl22",
+   "earned": 5715,
+   "lv": 14,
+   "mastered": 0,
+   "ans": 410,
+   "bosses": 0,
+   "eq": {
+    "cls": "cleric",
+    "pet": "rat",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T12:25:10.181+00:00"
+  },
+  {
+   "user_id": "502c88b5-a4b3-4ca2-811c-f90fb8bd8c05",
+   "name": "respnewbee",
+   "earned": 4282,
+   "lv": 12,
+   "mastered": 1,
+   "ans": 219,
+   "bosses": 1,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T07:15:14.466+00:00"
+  },
+  {
+   "user_id": "d9340b40-f32c-45a4-9aef-50e020cca071",
+   "name": "anastasia_linguini",
+   "earned": 4016,
+   "lv": 12,
+   "mastered": 3,
+   "ans": 131,
+   "bosses": 3,
+   "eq": {
+    "cls": "druid",
+    "pet": "wisp",
+    "aura": "shadow",
+    "flame": "void"
+   },
+   "updated_at": "2026-12-09T07:09:32.964+00:00"
+  },
+  {
+   "user_id": "7d4a95f4-3d0a-4623-a02e-c5efd680b8f3",
+   "name": "ea616",
+   "earned": 2118,
+   "lv": 10,
+   "mastered": 4,
+   "ans": 81,
+   "bosses": 4,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T04:04:10.607+00:00"
+  },
+  {
+   "user_id": "19d3b30f-5cfc-4e6d-9c79-18d6131e29e3",
+   "name": "amruggirello",
+   "earned": 1638,
+   "lv": 8,
+   "mastered": 0,
+   "ans": 61,
+   "bosses": 1,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T00:51:19.552+00:00"
+  },
+  {
+   "user_id": "b0389751-d97b-4121-80f3-1d09949822fc",
+   "name": "chipsandsalsa",
+   "earned": 1630,
+   "lv": 8,
+   "mastered": 2,
+   "ans": 75,
+   "bosses": 2,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T02:38:45.162+00:00"
+  },
+  {
+   "user_id": "6e505ff4-51ae-427d-9ae9-d51f686b5073",
+   "name": "shabuyan",
+   "earned": 1250,
+   "lv": 7,
+   "mastered": 0,
+   "ans": 82,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T13:53:56.187+00:00"
+  },
+  {
+   "user_id": "5587c3a0-1f51-450d-bef5-0b52cf3c8531",
+   "name": "swathikam",
+   "earned": 1220,
+   "lv": 6,
+   "mastered": 0,
+   "ans": 64,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T13:24:19.108+00:00"
+  },
+  {
+   "user_id": "7796769f-cce8-4279-87e7-8c4f5ee1b1b8",
+   "name": "morningsurg",
+   "earned": 1073,
+   "lv": 7,
+   "mastered": 1,
+   "ans": 43,
+   "bosses": 1,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "witch"
+   },
+   "updated_at": "2026-12-08T22:32:32.755+00:00"
+  },
+  {
+   "user_id": "ecbf447d-b5c0-4ac8-bad0-b1a4c9d91aaf",
+   "name": "riley",
+   "earned": 1065,
+   "lv": 7,
+   "mastered": 0,
+   "ans": 79,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T01:49:49.765+00:00"
+  },
+  {
+   "user_id": "e0e21925-f588-4c77-bdf4-4c2e3d4ef712",
+   "name": "sophie",
+   "earned": 817,
+   "lv": 7,
+   "mastered": 0,
+   "ans": 74,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T02:05:25.148+00:00"
+  },
+  {
+   "user_id": "46ea7f2f-ce73-4edf-91d6-b527b37bfba0",
+   "name": "osteowarrior",
+   "earned": 571,
+   "lv": 5,
+   "mastered": 1,
+   "ans": 25,
+   "bosses": 1,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T03:27:49.667+00:00"
+  },
+  {
+   "user_id": "6e42c2fc-95d0-47b0-b714-96fc396b03e7",
+   "name": "imnotok",
+   "earned": 182,
+   "lv": 4,
+   "mastered": 0,
+   "ans": 0,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T19:55:39.553+00:00"
+  },
+  {
+   "user_id": "8c62de95-f5c5-4579-8338-63c18f4ae208",
+   "name": "meeja",
+   "earned": 145,
+   "lv": 2,
+   "mastered": 0,
+   "ans": 5,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T07:04:56.104+00:00"
+  },
+  {
+   "user_id": "d810a92e-c6b5-48af-a327-e5713be51b7f",
+   "name": "char3er45",
+   "earned": 112,
+   "lv": 2,
+   "mastered": 0,
+   "ans": 5,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T00:43:44.65+00:00"
+  },
+  {
+   "user_id": "f31d00eb-df31-4384-9eab-355c7ce14ef1",
+   "name": "yourfathercantbreath",
+   "earned": 103,
+   "lv": 2,
+   "mastered": 0,
+   "ans": 15,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-06T18:26:52.715+00:00"
+  },
+  {
+   "user_id": "202be76f-290b-411d-8077-4967a5a9d6fb",
+   "name": "frizbee",
+   "earned": 54,
+   "lv": 1,
+   "mastered": 0,
+   "ans": 7,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T22:46:43.263+00:00"
+  },
+  {
+   "user_id": "ff7d5576-546c-4325-a840-43dac05ae4fe",
+   "name": "koobebryant",
+   "earned": 41,
+   "lv": 1,
+   "mastered": 0,
+   "ans": 4,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-07T23:08:13.538+00:00"
+  },
+  {
+   "user_id": "46fcef17-52cf-464d-b12a-34342057e4c7",
+   "name": "alshamiiiii",
+   "earned": 19,
+   "lv": 1,
+   "mastered": 0,
+   "ans": 6,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-06T02:47:02.487+00:00"
+  },
+  {
+   "user_id": "236106bb-907d-498a-b574-ad782ea2a151",
+   "name": "stapes_tymp3",
+   "earned": 0,
+   "lv": 1,
+   "mastered": 0,
+   "ans": 1,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T01:45:21.749+00:00"
+  },
+  {
+   "user_id": "9aa27736-67d4-440d-80fc-f825c31a6f4d",
+   "name": "pithp",
+   "earned": 0,
+   "lv": 1,
+   "mastered": 0,
+   "ans": 0,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-08T02:01:42.945+00:00"
+  },
+  {
+   "user_id": "0aa7a702-4b6f-4509-a4ca-53b174208272",
+   "name": "respwarrior44",
+   "earned": 0,
+   "lv": 1,
+   "mastered": 0,
+   "ans": 0,
+   "bosses": 0,
+   "eq": {
+    "cls": "torch",
+    "pet": "none",
+    "aura": "none",
+    "flame": "ember"
+   },
+   "updated_at": "2026-12-09T18:43:16.185+00:00"
+  }
+ ]
+}

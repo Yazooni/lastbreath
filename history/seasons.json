@@ -1,0 +1,7 @@
+{
+ "live": false,
+ "note": "live=false: pre-season, nothing is posted to or read from the live leaderboard. halls = sealed standings, newest first; each file is a full saved copy of the board and is never edited.",
+ "halls": [
+  {"id": "2029", "title": "Class of 2029", "sub": "The first descent", "sealed": "December 9, 2026", "course": "OST 535 Respiratory comprehensive final", "file": "class-of-2029.board.json"}
+ ]
+}
