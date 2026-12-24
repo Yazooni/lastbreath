@@ -360,6 +360,10 @@ table{border-collapse:collapse;margin:8px 0;font-size:.93em;max-width:100%}td,th
 .sndT{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:20px;border:1px solid #c9a35a;background:linear-gradient(#2c2216,#1a140d);color:#ffe9b8;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.05em;box-shadow:0 2px 0 #000,0 0 10px #e0a04a33;white-space:nowrap}
 .sndT:hover{filter:brightness(1.25)}.sndT.off{border-color:#7a5a5a;color:#d8a8a8;background:linear-gradient(#2a1818,#1a0f0f);box-shadow:0 2px 0 #000}.sndT .e{font-size:17px}
 #s-title .sndT,#s-menu .sndT{height:44px;font-size:14px}
+a.mbtn.kofi{position:relative;margin-top:24px;text-decoration:none}a.mbtn.kofi:not(:hover){border-color:#7a6230;box-shadow:0 2px 0 #000,0 0 16px #e9bd4f2e}
+a.mbtn.kofi::before{content:'';position:absolute;inset:-1px;padding:1.5px;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,#e9bd4f22 35%,#ffe9a8cc 50%,#e9bd4f22 65%) 100% 0/300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:kofiShim 7s ease-in-out infinite}
+@keyframes kofiShim{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){a.mbtn.kofi::before{animation:none;background:#e9bd4f66}}
 @media(max-width:700px){#top .sndT .t{display:none}#top .sndT{padding:0 10px}}
 #bSide .sndT{position:absolute;right:112px;top:8px;z-index:5;height:34px;font-size:12px;padding:0 11px}
 @media(max-width:700px){#bSide .sndT .t{display:none}#bSide .sndT{right:104px}}
@@ -1295,6 +1299,9 @@ const UI=(()=>{let cur='menu',curDepth=null,shopCat='cls',trial={n:20,s:0};
  function title(){show('title');$('#top').classList.remove('on');document.body.classList.remove('hastop');bg($('#bgTitle'),'tavern','radial-gradient(ellipse at 50% 30%,#3a1f10,#0a090c 70%)');const nm=window.CLOUD&&CLOUD.name;
   $('#titleInner').innerHTML=`<h1 class="logo">THE LAST BREATH</h1><div class="logosub">DUNGEON STUDY ADVENTURE · OST 535 FINAL</div><button id="btnPlay">PLAY</button><div class="tsub">${nm?'Welcome back, '+esc(nm)+'.':S.st.ans?'Your progress is saved in this browser.':'Pull up a chair. The descent starts here.'}</div><div class="row"><button class="sndT"></button><button class="btn gray sm" id="tAcct">${nm?'Account':'Sign in / create account'}</button><button class="btn gray sm" id="tHelp">How to play</button></div>`;
   sndSync();$('#btnPlay').onclick=()=>{SND.door&&SND.door();menu();sndAsk()};$('#tAcct').onclick=()=>{if(window.CLOUD)CLOUD.acct();else toast('Accounts are off in this offline copy.')};$('#tHelp').onclick=help}
+ // ---------- donate link ----------
+ const KOFI='https://ko-fi.com/yazooni'; // Ko-fi link. Empty quotes hide the button.
+ const kofiMenu=()=>KOFI?`<a class="mbtn kofi" href="${KOFI}" target="_blank" rel="noopener"><span class="gl">${ico('i_candle','🕯️')}</span><span>Support the game<small>Donate if you want more projects like these</small></span></a>`:'';
  function menu(){show('menu');bg($('#bgMenu'),'title','radial-gradient(ellipse at 50% 20%,#3a1f10,#0a090c 70%)');const lv=lvFromXp(S.xp),a=allStats(),nx=cont();
   const days=Math.ceil((EXAM-Date.now())/864e5);
   $('#menuInner').innerHTML=`<h1 class="logo">THE LAST BREATH</h1><div class="logosub">DUNGEON STUDY ADVENTURE · OST 535 FINAL</div>
@@ -1306,6 +1313,7 @@ const UI=(()=>{let cur='menu',curDepth=null,shopCat='cls',trial={n:20,s:0};
    <button class="mbtn" data-go="shop"><span class="gl">${ico('i_pouch','🪙')}</span><span>The Merchant<small>Heroes, auras, familiars, potions${S.crates&&S.keys?` · <b class="gold">${Math.min(S.crates,S.keys)} chest${Math.min(S.crates,S.keys)>1?'s':''} to open</b>`:S.crates?` · <b class="gold">${S.crates} locked chest${S.crates>1?'s':''} (need a key)</b>`:''}</small></span></button>
    <button class="mbtn" data-go="board"><span class="gl">${ico('i_trophy','🏆')}</span><span>Hall of Heroes<small>${window.SEASON&&SEASON.live?'Class leaderboard (never shows accuracy)':'Pre-season · '+((window.HALLS||[])[0]||{title:'past classes'}).title+' sealed in History'}</small></span></button>
    <button class="mbtn" data-go="chron"><span class="gl">${ico('i_scroll','📜')}</span><span>Chronicle<small>Progress, medals, save codes</small></span></button>
+   ${kofiMenu()}
   </div><div>
    <div class="card pcard">${heroTok(84)}<div style="flex:1;min-width:0"><div style="font-family:var(--head);font-weight:700;font-size:19px">${esc((window.CLOUD&&CLOUD.name)||'Nameless Delver')}</div><div class="muted">${esc(item('cls',S.eq.cls).n)} · Level ${lv.lv}</div><div class="bar" style="margin:6px 0"><i style="width:${100*lv.cur/lv.need}%"></i></div><div class="row" style="gap:8px"><span class="pill"><i class="coin"></i>${S.gold}</span><span class="pill">${ico('i_flame','🔥')} ${S.streak.n}</span><span class="pill">${ico('i_star','★')} ${mastered()}</span></div></div></div>
    <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b style="font-family:var(--head)">Your descent so far</b><span class="pill em">${window.SEASON&&SEASON.live?'Season open':'Pre-season'}</span></div>
