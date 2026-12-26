@@ -1300,7 +1300,7 @@ const UI=(()=>{let cur='menu',curDepth=null,shopCat='cls',trial={n:20,s:0};
   $('#titleInner').innerHTML=`<h1 class="logo">THE LAST BREATH</h1><div class="logosub">DUNGEON STUDY ADVENTURE · OST 535 FINAL</div><button id="btnPlay">PLAY</button><div class="tsub">${nm?'Welcome back, '+esc(nm)+'.':S.st.ans?'Your progress is saved in this browser.':'Pull up a chair. The descent starts here.'}</div><div class="row"><button class="sndT"></button><button class="btn gray sm" id="tAcct">${nm?'Account':'Sign in / create account'}</button><button class="btn gray sm" id="tHelp">How to play</button></div>`;
   sndSync();$('#btnPlay').onclick=()=>{SND.door&&SND.door();menu();sndAsk()};$('#tAcct').onclick=()=>{if(window.CLOUD)CLOUD.acct();else toast('Accounts are off in this offline copy.')};$('#tHelp').onclick=help}
  // ---------- donate link ----------
- const KOFI='https://ko-fi.com/yazooni'; // Ko-fi link. Empty quotes hide the button.
+ const KOFI=''; // Ko-fi link. Empty quotes hide the button.
  const kofiMenu=()=>KOFI?`<a class="mbtn kofi" href="${KOFI}" target="_blank" rel="noopener"><span class="gl">${ico('i_candle','🕯️')}</span><span>Support the game<small>Donate if you want more projects like these</small></span></a>`:'';
  function menu(){show('menu');bg($('#bgMenu'),'title','radial-gradient(ellipse at 50% 20%,#3a1f10,#0a090c 70%)');const lv=lvFromXp(S.xp),a=allStats(),nx=cont();
   const days=Math.ceil((EXAM-Date.now())/864e5);
